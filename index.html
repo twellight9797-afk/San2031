@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ကျွန်ုပ်၏ ကိုယ်ပိုင်သင်ခန်းစာများ</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f8f9fa; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 600px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; }
+        
+        /* Input ပုံစံများ */
+        .input-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; background: #eef2f7; padding: 15px; border-radius: 8px; }
+        input, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        
+        button.add-btn { 
+            background-color: #27ae60; color: white; border: none; padding: 12px; 
+            border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        button.add-btn:hover { background-color: #219150; }
+
+        /* Card ပုံစံများ */
+        .subject-card { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+        .subject-header { 
+            width: 100%; text-align: left; padding: 15px; background: #3498db; 
+            color: white; border: none; cursor: pointer; font-size: 16px; 
+            display: flex; justify-content: space-between;
+        }
+        .subject-details { display: none; padding: 15px; background: #fff; line-height: 1.6; color: #444; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📓 ပညာရပ်အသစ်များ ထည့်သွင်းရန်</h2>
+
+    <div class="input-group">
+        <input type="text" id="subjectName" placeholder="ဘာသာရပ်အမည် (ဥပမာ - Python)">
+        <textarea id="subjectDesc" rows="3" placeholder="အသေးစိတ်အဆင့်ဆင့် (ဥပမာ - အခန်း ၁၊ အခန်း ၂...)"></textarea>
+        <button class="add-btn" onclick="addNewSubject()">➕ စာရင်းထဲသို့ ထည့်မည်</button>
+    </div>
+
+    <hr>
+
+    <div id="learningList">
+        </div>
+</div>
+
+<script>
+    function addNewSubject() {
+        // Input တန်ဖိုးများကို ယူခြင်း
+        const name = document.getElementById('subjectName').value;
+        const desc = document.getElementById('subjectDesc').value;
+
+        if (name === "" || desc === "") {
+            alert("ကျေးဇူးပြု၍ အချက်အလက် အပြည့်အစုံ ဖြည့်ပေးပါ!");
+            return;
+        }
+
+        // Card အသစ်တစ်ခု တည်ဆောက်ခြင်း
+        const listContainer = document.getElementById('learningList');
+        const cardId = 'id-' + Date.now(); // ထူးခြားသော ID တစ်ခုပေးခြင်း
+
+        const cardHtml = `
+            <div class="subject-card">
+                <button class="subject-header" onclick="toggleCard('${cardId}')">
+                    ${name} <span>▼</span>
+                </button>
+                <div id="${cardId}" class="subject-details">
+                    ${desc.replace(/\n/g, '<br>')} 
+                </div>
+            </div>
+        `;
+
+        // စာရင်းထဲသို့ ပေါင်းထည့်ခြင်း
+        listContainer.innerHTML = cardHtml + listContainer.innerHTML;
+
+        // Input များကို ပြန်ဖျက်ခြင်း
+        document.getElementById('subjectName').value = "";
+        document.getElementById('subjectDesc').value = "";
+    }
+
+    // အသေးစိတ်ကို ဖွင့်/ပိတ် လုပ်သည့် Function
+    function toggleCard(id) {
+        const target = document.getElementById(id);
+        if (target.style.display === "block") {
+            target.style.display = "none";
+        } else {
+            target.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
